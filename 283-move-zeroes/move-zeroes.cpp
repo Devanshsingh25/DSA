@@ -24,8 +24,6 @@ public:
     //         }
     //     }
         
-        //too complicated and naive solution need to optimize it
-
         //  int n  =nums.size();
         //  for(int i =0;i<n;i++){
         //     int j = i+1;
@@ -41,17 +39,26 @@ public:
         //     }
         //  }
         //  }
-
-       int count = 0;
-        for(int i =0;i<nums.size();i++){
-            if(nums[count]==0 && nums[i]!=0){
-                swap(nums[count],nums[i]);
-                count++;
+      
+      int i =0;
+        int j = 0;
+           while(j<nums.size()){
+            if(nums[i]!=0 && nums[j]!=0){
+                i++;
+                j++;
             }
-            else if(nums[count]!=0){
-                count++;
+           else if(nums[i]==0 && nums[j]!=0){
+                int temp = nums[j];
+                nums[j]=nums[i];
+                nums[i] = temp;
+                i++;
+                j++;
+            }
+            else{
+                j++;
             }
         }
-
+        
+           
     }
 };
