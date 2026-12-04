@@ -39,7 +39,7 @@ public:
       int maxi =0;
       for(int j=0;j<n;j++){
           mp[fruits[j]]++;
-          while(mp.size()>2){
+          if(mp.size()>2){
             mp[fruits[i]]--;
             if(mp[fruits[i]]==0)mp.erase(fruits[i]);
             i++;
